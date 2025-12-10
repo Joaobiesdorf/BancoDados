@@ -1,0 +1,22 @@
+# Arquivo de configuração do Gitpod
+# Ambiente completo com PostgreSQL + Python + psycopg2
+
+image:
+  file: .gitpod.Dockerfile
+
+tasks:
+  - name: Configure PostgreSQL + Python
+    init: |
+      echo "Iniciando instalação..."
+      sudo service postgresql start
+      createdb -U gitpod sistema_passagens || true
+      echo "Banco criado: sistema_passagens"
+      pip install psycopg2-binary
+    command: |
+      echo "Executando CRUD..."
+      python3 crud.py || true
+
+ports:
+  - port: 5432
+    onOpen: ignore
+    visibility: public
